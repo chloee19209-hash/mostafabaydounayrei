@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mostafabaydounayre | Personal Gallery & Notes</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth masonry-style columns for varied photo heights */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid { column-count: 2; }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid { column-count: 3; }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Hide scrollbar for category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle fade-in animation for gallery cards */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+        <!-- Site Title -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 flex items-center justify-center font-display font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
+            M
+          </div>
+          <span class="font-display font-extrabold text-lg sm:text-xl md:text-2xl tracking-tight">
+            mostafabaydounayre
+          </span>
+        </a>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            onclick="toggleTheme()"
+            id="themeToggleBtn"
+            class="w-10 h-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center transition-colors"
+            aria-label="Toggle Dark Mode"
+            title="Toggle Dark / Light Mode"
+          >
+            <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+          </button>
+
+          <button
+            onclick="openPostModal()"
+            class="inline-flex items-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90 font-semibold text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-sm transition-all active:scale-95"
+          >
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span class="hidden sm:inline">Add Post</span>
+            <span class="sm:hidden">Add</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+
+    <!-- Clean Hero Section -->
+    <section class="max-w-3xl mb-12 md:mb-14">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Personal Gallery & Journal</span>
+      </div>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.08] mb-4">
+        mostafabaydounayre
+      </h1>
+      <p class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed mb-6">
+        A minimalist space to collect and share photos, moments, highlights, and notes. Upload images straight from your device, organize them with tags, and edit anytime.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          onclick="openPostModal()"
+          class="inline-flex items-center gap-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90 font-semibold text-sm px-6 py-3 rounded-xl shadow-md transition-all active:scale-95"
+        >
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>Upload Photo / Add Note</span>
+        </button>
+        <div class="inline-flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5 rounded-xl">
+          <i class="fa-solid fa-circle-info text-zinc-400"></i>
+          <span>Saved locally in your browser. Host online to publish on Google.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar & Search -->
+    <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-zinc-200 dark:border-zinc-800">
+      <!-- Category Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+        <button onclick="setCategory('All')" data-cat="All" class="cat-tab px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">
+          All
+        </button>
+        <button onclick="setCategory('Photos')" data-cat="Photos" class="cat-tab px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400">
+          Photos
+        </button>
+        <button onclick="setCategory('Notes')" data-cat="Notes" class="cat-tab px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400">
+          Notes
+        </button>
+        <button onclick="setCategory('Highlights')" data-cat="Highlights" class="cat-tab px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400">
+          Highlights
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full md:w-72">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
+        <input
+          id="searchInput"
+          type="text"
+          oninput="renderGallery()"
+          placeholder="Search titles or captions..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:border-zinc-500 dark:focus:border-zinc-400 focus:outline-none text-sm transition-colors"
+        />
+      </div>
+    </section>
+
+    <!-- Masonry Gallery Grid -->
+    <section id="gallerySection">
+      <div id="galleryGrid" class="masonry-grid">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-20 px-4 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl">
+        <div class="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center mx-auto mb-4 text-zinc-400 text-xl">
+          <i class="fa-regular fa-images"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-1">No posts found</h3>
+        <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-5">Try a different filter or upload your first photo.</p>
+        <button
+          onclick="openPostModal()"
+          class="inline-flex items-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-semibold text-sm px-5 py-2.5 rounded-xl transition-opacity hover:opacity-90"
+        >
+          <i class="fa-solid fa-plus text-xs"></i>
+          <span>Add Your First Post</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <p>© 2026 <strong class="text-zinc-800 dark:text-zinc-200">mostafabaydounayre</strong>. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <span id="postCountLabel" class="font-medium">0 posts saved locally</span>
+        <button onclick="clearAllPosts()" class="hover:text-red-500 transition-colors underline underline-offset-2">
+          Reset Demo
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Add / Edit Post Modal -->
+  <div id="postModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="modalTitle" class="font-display font-bold text-2xl">Add New Post</h2>
+        <button onclick="closePostModal()" class="w-9 h-9 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center transition-colors" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="postForm" onsubmit="handleSavePost(event)" class="space-y-5">
+        <input type="hidden" id="editPostId" />
+
+        <!-- Drag & Drop Image Upload -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+            Photo (Optional for Notes)
+          </label>
+          <div
+            id="dropZone"
+            onclick="document.getElementById('imageInput').click()"
+            class="relative border-2 border-dashed border-zinc-300 dark:border-zinc-700 hover:border-zinc-500 dark:hover:border-zinc-500 rounded-2xl p-6 text-center cursor-pointer transition-colors bg-zinc-50 dark:bg-zinc-950/50"
+          >
+            <input id="imageInput" type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event)" />
+            <div id="uploadPlaceholder" class="space-y-2">
+              <i class="fa-solid fa-cloud-arrow-up text-2xl text-zinc-400"></i>
+              <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300">Click to upload or drag & drop</p>
+              <p class="text-xs text-zinc-500">PNG, JPG, GIF, WEBP</p>
+            </div>
+            <div id="previewContainer" class="hidden relative">
+              <img id="imagePreview" src="" alt="Preview" class="max-h-52 mx-auto rounded-xl object-cover shadow-sm" />
+              <button
+                type="button"
+                onclick="removeSelectedImage(event)"
+                class="absolute top-2 right-2 w-8 h-8 rounded-lg bg-black/70 text-white hover:bg-red-600 flex items-center justify-center text-xs transition-colors"
+                title="Remove image"
+              >
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <div>
+          <label for="postTitleInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+            Title *
+          </label>
+          <input
+            id="postTitleInput"
+            type="text"
+            required
+            placeholder="Give your post a title..."
+            class="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:border-zinc-500 dark:focus:border-zinc-400 focus:outline-none text-sm"
+          />
+        </div>
+
+        <!-- Category -->
+        <div>
+          <label for="postCategoryInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+            Category
+          </label>
+          <select
+            id="postCategoryInput"
+            class="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:border-zinc-500 dark:focus:border-zinc-400 focus:outline-none text-sm"
+          >
+            <option value="Photos">Photos</option>
+            <option value="Highlights">Highlights</option>
+            <option value="Notes">Notes</option>
+          </select>
+        </div>
+
+        <!-- Description / Caption -->
+        <div>
+          <label for="postDescInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+            Caption / Notes
+          </label>
+          <textarea
+            id="postDescInput"
+            rows="3"
+            placeholder="Write a story, caption, or note..."
+            class="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:border-zinc-500 dark:focus:border-zinc-400 focus:outline-none text-sm resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Submit -->
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            onclick="closePostModal()"
+            class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="savePostBtn"
+            class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90 transition-all shadow-sm active:scale-95"
+          >
+            Publish Post
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Preview Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md" onclick="closeLightbox(event)">
+    <button
+      onclick="closeLightbox(null, true)"
+      class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10"
+      aria-label="Close preview"
+    >
+      <i class="fa-solid fa-xmark text-lg"></i>
+    </button>
+
+    <div class="bg-white dark:bg-zinc-900 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col md:flex-row" onclick="event.stopPropagation()">
+      <div id="lightboxImageWrap" class="md:w-3/5 bg-zinc-950 flex items-center justify-center max-h-[55vh] md:max-h-[90vh] overflow-hidden">
+        <img id="lightboxImage" src="" alt="" class="w-full h-full object-contain" />
+      </div>
+      <div class="md:w-2/5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span id="lightboxCategory" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"></span>
+            <span id="lightboxDate" class="text-xs text-zinc-400"></span>
+          </div>
+          <h3 id="lightboxTitle" class="font-display font-bold text-2xl mb-3"></h3>
+          <p id="lightboxDesc" class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <div class="flex items-center gap-2 pt-6 mt-6 border-t border-zinc-200 dark:border-zinc-800">
+          <button
+            id="lightboxEditBtn"
+            class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          >
+            <i class="fa-solid fa-pen text-xs"></i> Edit
+          </button>
+          <button
+            id="lightboxDeleteBtn"
+            class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-950/70 transition-colors"
+          >
+            <i class="fa-solid fa-trash text-xs"></i> Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-5 py-2.5 rounded-xl shadow-xl text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300">
+    Saved!
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mostafabaydounayre_posts_v1';
+    const THEME_KEY = 'mostafabaydounayre_theme';
+
+    // Default starter posts so the gallery looks great on first load
+    const starterPosts = [
+      {
+        id: 'starter-1',
+        title: 'Golden Hour Horizon',
+        category: 'Highlights',
+        desc: 'Welcome to mostafabaydounayre! Click any photo to open the lightbox preview, or use "Add Post" to upload your own pictures.',
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+        date: 'Dec 31, 2026'
+      },
+      {
+        id: 'starter-2',
+        title: 'Quick Thought',
+        category: 'Notes',
+        desc: 'Every post you add here is automatically saved in your browser using localStorage. When you are ready for Google to index this site, host this file on Netlify, Vercel, or GitHub Pages.',
+        image: '',
+        date: 'Dec 31, 2026'
+      },
+      {
+        id: 'starter-3',
+        title: 'City Streets at Dusk',
+        category: 'Photos',
+        desc: 'Clean frames, quiet lights, and simple moments worth keeping.',
+        image: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80',
+        date: 'Dec 30, 2026'
+      }
+    ];
+
+    let posts = [];
+    let currentCategory = 'All';
+    let pendingImageData = '';
+
+    // Initialize Theme
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+      updateThemeIcon();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+      const icon = document.getElementById('themeIcon');
+      const isDark = document.documentElement.classList.contains('dark');
+      icon.className = isDark ? 'fa-solid fa-sun text-sm text-amber-400' : 'fa-solid fa-moon text-sm';
+    }
+
+    // Load & Save Posts
+    function loadPosts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          posts = JSON.parse(raw);
+        } else {
+          posts = [...starterPosts];
+          savePosts();
+        }
+      } catch (e) {
+        posts = [...starterPosts];
+      }
+    }
+
+    function savePosts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      } catch (e) {
+        showToast('Storage full! Try removing older large images.');
+      }
+    }
+
+    function clearAllPosts() {
+      posts = [...starterPosts];
+      savePosts();
+      renderGallery();
+      showToast('Gallery reset to starter posts.');
+    }
+
+    // Category Filtering
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-tab px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-zinc-900 text-white dark:bg-white dark:text-zinc-900';
+        } else {
+          btn.className = 'cat-tab px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400';
+        }
+      });
+      renderGallery();
+    }
+
+    // Render Masonry Gallery
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const emptyState = document.getElementById('emptyState');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = posts.filter(post => {
+        const matchCat = currentCategory === 'All' || post.category === currentCategory;
+        const matchQuery = !query ||
+          post.title.toLowerCase().includes(query) ||
+          (post.desc && post.desc.toLowerCase().includes(query));
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('postCountLabel').textContent =
+        `${posts.length} ${posts.length === 1 ? 'post' : 'posts'} saved locally`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(post => `
+        <article class="masonry-item animate-fade-up group bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+          ${post.image ? `
+            <div class="relative overflow-hidden bg-zinc-100 dark:bg-zinc-800 cursor-pointer" onclick="openLightbox('${post.id}')">
+              <img
+                src="${post.image}"
+                onerror="this.src='https://placehold.co/600x450/27272A/FFFFFF?text=mostafabaydounayre'"
+                alt="${escapeHtml(post.title)}"
+                class="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white">
+                ${escapeHtml(post.category)}
+              </span>
+            </div>
+          ` : ''}
+
+          <div class="p-5 ${!post.image ? 'cursor-pointer' : ''}" ${!post.image ? `onclick="openLightbox('${post.id}')"` : ''}>
+            ${!post.image ? `
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+                  ${escapeHtml(post.category)}
+                </span>
+                <i class="fa-regular fa-note-sticky text-zinc-400"></i>
+              </div>
+            ` : ''}
+
+            <h3 class="font-display font-bold text-lg leading-snug mb-1.5 cursor-pointer hover:underline underline-offset-2" onclick="openLightbox('${post.id}')">
+              ${escapeHtml(post.title)}
+            </h3>
+            ${post.desc ? `
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-4">
+                ${escapeHtml(post.desc)}
+              </p>
+            ` : ''}
+
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 text-xs text-zinc-400">
+              <span>${escapeHtml(post.date)}</span>
+              <div class="flex items-center gap-1">
+                <button
+                  onclick="event.stopPropagation(); openEditModal('${post.id}')"
+                  class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white transition-colors"
+                  title="Edit post"
+                  aria-label="Edit post"
+                >
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button
+                  onclick="event.stopPropagation(); deletePost('${post.id}')"
+                  class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 transition-colors"
+                  title="Delete post"
+                  aria-label="Delete post"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Add / Edit Modal
+    function openPostModal() {
+      document.getElementById('modalTitle').textContent = 'Add New Post';
+      document.getElementById('savePostBtn').textContent = 'Publish Post';
+      document.getElementById('editPostId').value = '';
+      document.getElementById('postForm').reset();
+      pendingImageData = '';
+      resetPreviewUI();
+      showModal('postModal');
+    }
+
+    function openEditModal(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+
+      closeLightbox(null, true);
+      document.getElementById('modalTitle').textContent = 'Edit Post';
+      document.getElementById('savePostBtn').textContent = 'Save Changes';
+      document.getElementById('editPostId').value = post.id;
+      document.getElementById('postTitleInput').value = post.title;
+      document.getElementById('postCategoryInput').value = post.category;
+      document.getElementById('postDescInput').value = post.desc || '';
+      pendingImageData = post.image || '';
+
+      if (pendingImageData) {
+        document.getElementById('imagePreview').src = pendingImageData;
+        document.getElementById('uploadPlaceholder').classList.add('hidden');
+        document.getElementById('previewContainer').classList.remove('hidden');
+      } else {
+        resetPreviewUI();
+      }
+      showModal('postModal');
+    }
+
+    function closePostModal() {
+      hideModal('postModal');
+    }
+
+    function handleSavePost(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editPostId').value;
+      const title = document.getElementById('postTitleInput').value.trim();
+      const category = document.getElementById('postCategoryInput').value;
+      const desc = document.getElementById('postDescInput').value.trim();
+
+      if (!title) return;
+
+      const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      if (editId) {
+        const idx = posts.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          posts[idx] = { ...posts[idx], title, category, desc, image: pendingImageData };
+          showToast('Post updated!');
+        }
+      } else {
+        posts.unshift({
+          id: 'post-' + Date.now(),
+          title,
+          category,
+          desc,
+          image: pendingImageData,
+          date: today
+        });
+        showToast('Post published!');
+      }
+
+      savePosts();
+      renderGallery();
+      closePostModal();
+    }
+
+    function deletePost(id) {
+      posts = posts.filter(p => p.id !== id);
+      savePosts();
+      closeLightbox(null, true);
+      renderGallery();
+      showToast('Post deleted.');
+    }
+
+    // FileReader & Drag-and-Drop
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (file) readImageFile(file);
+    }
+
+    function readImageFile(file) {
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        pendingImageData = evt.target.result;
+        document.getElementById('imagePreview').src = pendingImageData;
+        document.getElementById('uploadPlaceholder').classList.add('hidden');
+        document.getElementById('previewContainer').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeSelectedImage(e) {
+      e.stopPropagation();
+      pendingImageData = '';
+      document.getElementById('imageInput').value = '';
+      resetPreviewUI();
+    }
+
+    function resetPreviewUI() {
+      document.getElementById('imagePreview').src = '';
+      document.getElementById('uploadPlaceholder').classList.remove('hidden');
+      document.getElementById('previewContainer').classList.add('hidden');
+    }
+
+    // Drag & Drop Listeners
+    const dropZone = document.getElementById('dropZone');
+    ['dragenter', 'dragover'].forEach(evtName => {
+      dropZone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-zinc-900', 'dark:border-white');
+      });
+    });
+    ['dragleave', 'drop'].forEach(evtName => {
+      dropZone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-zinc-900', 'dark:border-white');
+      });
+    });
+    dropZone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer.files[0];
+      if (file) readImageFile(file);
+    });
+
+    // Lightbox Modal
+    function openLightbox(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+
+      const imgWrap = document.getElementById('lightboxImageWrap');
+      if (post.image) {
+        document.getElementById('lightboxImage').src = post.image;
+        document.getElementById('lightboxImage').alt = post.title;
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+
+      document.getElementById('lightboxCategory').textContent = post.category;
+      document.getElementById('lightboxDate').textContent = post.date;
+      document.getElementById('lightboxTitle').textContent = post.title;
+      document.getElementById('lightboxDesc').textContent = post.desc || '';
+
+      document.getElementById('lightboxEditBtn').onclick = () => openEditModal(post.id);
+      document.getElementById('lightboxDeleteBtn').onclick = () => deletePost(post.id);
+
+      showModal('lightboxModal');
+    }
+
+    function closeLightbox(e, force = false) {
+      if (force || (e && e.target.id === 'lightboxModal')) {
+        hideModal('lightboxModal');
+      }
+    }
+
+    // Modal & Toast Helpers
+    function showModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function hideModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    let toastTimer;
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText') ? null : (toast.textContent = text);
+      toast.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Boot
+    initTheme();
+    loadPosts();
+    renderGallery();
+  </script>
+</body>
+</html>
